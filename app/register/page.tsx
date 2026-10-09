@@ -4,6 +4,9 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
+const inputClass =
+  "w-full border border-gray-300 rounded-lg px-4 py-3 text-black caret-blue-900 placeholder:text-gray-500 bg-white opacity-100 outline-none focus:ring-2 focus:ring-blue-500";
+
 export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -24,20 +27,13 @@ export default function RegisterPage() {
     const cleanPhone = phone.trim();
     const cleanEmail = email.trim().toLowerCase();
 
-    if (
-      !cleanName ||
-      !cleanPhone ||
-      !cleanEmail ||
-      !password
-    ) {
+    if (!cleanName || !cleanPhone || !cleanEmail || !password) {
       setMessage("من فضلك املأ جميع البيانات.");
       return;
     }
 
     if (password.length < 6) {
-      setMessage(
-        "كلمة المرور يجب أن تكون 6 أحرف أو أرقام على الأقل."
-      );
+      setMessage("كلمة المرور يجب أن تكون 6 أحرف أو أرقام على الأقل.");
       return;
     }
 
@@ -68,11 +64,10 @@ export default function RegisterPage() {
       }
 
       setSuccess(true);
-
       setMessage(
         data.session
           ? "تم إنشاء الحساب. سيظل طلبك قيد مراجعة الإدارة حتى الموافقة عليه."
-          : "تم إرسال طلب التسجيل. افتح رسالة التأكيد واضغط الرابط من الموبايل المتصل بنفس شبكة الواي فاي. بعد التأكيد، سيظل الحساب قيد مراجعة الإدارة حتى الموافقة عليه."
+          : "تم إرسال طلب التسجيل. راجع بريدك الإلكتروني لتأكيده، وبعد التأكيد سيظل الحساب قيد المراجعة حتى موافقة الإدارة."
       );
 
       setFullName("");
@@ -100,10 +95,7 @@ export default function RegisterPage() {
           سجّل بياناتك لإرسال طلب اعتماد الحساب.
         </p>
 
-        <form
-          onSubmit={handleRegister}
-          className="space-y-4"
-        >
+        <form onSubmit={handleRegister} className="space-y-4">
           <div>
             <label
               htmlFor="fullName"
@@ -119,7 +111,7 @@ export default function RegisterPage() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-900 bg-white outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
             />
           </div>
 
@@ -138,7 +130,7 @@ export default function RegisterPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-900 bg-white outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
             />
           </div>
 
@@ -157,7 +149,7 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-900 bg-white outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
             />
           </div>
 
@@ -177,7 +169,7 @@ export default function RegisterPage() {
               onChange={(e) => setPassword(e.target.value)}
               minLength={6}
               required
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-900 bg-white outline-none focus:ring-2 focus:ring-blue-500"
+              className={inputClass}
             />
           </div>
 
@@ -186,9 +178,7 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full bg-blue-900 text-white py-3 rounded-lg font-bold hover:bg-blue-800 transition disabled:opacity-50"
           >
-            {loading
-              ? "جاري إنشاء الحساب..."
-              : "إرسال طلب التسجيل"}
+            {loading ? "جاري إنشاء الحساب..." : "إرسال طلب التسجيل"}
           </button>
         </form>
 
@@ -206,19 +196,13 @@ export default function RegisterPage() {
         )}
 
         <div className="text-center mt-6">
-          <a
-            href="/login"
-            className="text-blue-700 hover:underline"
-          >
+          <a href="/login" className="text-blue-700 hover:underline">
             لديك حساب؟ تسجيل الدخول
           </a>
         </div>
 
         <div className="text-center mt-3">
-          <a
-            href="/"
-            className="text-gray-600 hover:underline"
-          >
+          <a href="/" className="text-gray-600 hover:underline">
             العودة للرئيسية
           </a>
         </div>
