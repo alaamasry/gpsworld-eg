@@ -1,11 +1,10 @@
-
 "use client";
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 const inputClass =
-  "w-full border border-gray-300 rounded-lg px-4 py-3 text-black caret-blue-900 placeholder:text-gray-500 bg-white opacity-100 outline-none focus:ring-2 focus:ring-blue-500";
+  "w-full border-2 border-gray-400 rounded-lg px-4 py-3 text-black caret-blue-900 placeholder:text-gray-500 bg-white opacity-100 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-200";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
