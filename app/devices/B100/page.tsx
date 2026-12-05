@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import DeviceGallery from "../DeviceGallery";
 
@@ -285,7 +286,7 @@ export default function B100Page() {
         style={{ backgroundColor: "#ffffff" }}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <a
+          <Link
             href="/devices"
             className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
             style={{
@@ -294,7 +295,7 @@ export default function B100Page() {
             }}
           >
             ← أجهزة GPS
-          </a>
+          </Link>
 
           <div className="text-right">
             <div className="text-sm font-black text-blue-900">
@@ -655,12 +656,9 @@ export default function B100Page() {
             المناسب لمركبتك.
           </p>
 
-          <a
-            href="/comparison"
-            className="mt-6 inline-flex rounded-2xl bg-blue-900 px-7 py-4 font-black text-white shadow-lg"
-          >
+          <Link href="/comparison" className="mt-6 inline-flex rounded-2xl bg-blue-900 px-7 py-4 font-black text-white shadow-lg">
             قارن بين جهازين
-          </a>
+          </Link>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -125,6 +126,26 @@ const devices = [
       "نسخة متطورة من أجهزة AT4 لمتابعة المركبات وتحديد الموقع والاستفادة من وظائف إضافية حسب نظام الجهاز.",
     badge: "متوفر",
   },
+
+  // الموديل الجديد الأول
+  {
+    id: "ak300-pro",
+    name: "AK300PRO",
+    image: "/images/AK300PRO.jpeg",
+    description:
+      "جهاز تتبع GPS لمتابعة موقع السيارة وحركتها. تواصل معنا لمعرفة تفاصيل الموديل ومميزاته.",
+    badge: "متوفر",
+  },
+
+  // الموديل الجديد الثاني
+  {
+    id: "pro-t90",
+    name: "PRO T90",
+    image: "/images/PRO-T90.jpeg",
+    description:
+      "جهاز تتبع GPS للسيارات، مع إمكانية إرسال تنبيه إلى التطبيق عند فتح باب السيارة من خلال توصيل سلك الجهاز بدائرة الباب.",
+    badge: "متوفر",
+  },
 ];
 
 const faqs = [
@@ -220,25 +241,11 @@ export default function HomePage() {
     <>
       <style>{`
         @keyframes priceMove {
-          0%, 100% {
-            transform: translateX(0) scale(1);
-          }
-
-          20% {
-            transform: translateX(12px) scale(1.08);
-          }
-
-          40% {
-            transform: translateX(-12px) scale(1);
-          }
-
-          60% {
-            transform: translateX(8px) scale(1.06);
-          }
-
-          80% {
-            transform: translateX(-6px) scale(1);
-          }
+          0%, 100% { transform: translateX(0) scale(1); }
+          20% { transform: translateX(12px) scale(1.08); }
+          40% { transform: translateX(-12px) scale(1); }
+          60% { transform: translateX(8px) scale(1.06); }
+          80% { transform: translateX(-6px) scale(1); }
         }
 
         .animate-price-move {
@@ -248,25 +255,11 @@ export default function HomePage() {
         }
 
         @keyframes comparisonMove {
-          0%, 100% {
-            transform: translateX(0) scale(1);
-          }
-
-          20% {
-            transform: translateX(5px) scale(1.03);
-          }
-
-          40% {
-            transform: translateX(-5px) scale(1);
-          }
-
-          60% {
-            transform: translateX(4px) scale(1.02);
-          }
-
-          80% {
-            transform: translateX(-3px) scale(1);
-          }
+          0%, 100% { transform: translateX(0) scale(1); }
+          20% { transform: translateX(5px) scale(1.03); }
+          40% { transform: translateX(-5px) scale(1); }
+          60% { transform: translateX(4px) scale(1.02); }
+          80% { transform: translateX(-3px) scale(1); }
         }
 
         .animate-comparison {
@@ -280,22 +273,18 @@ export default function HomePage() {
             transform: translateX(0);
             color: #1d4ed8;
           }
-
           20% {
             transform: translateX(10px);
             color: #7c3aed;
           }
-
           40% {
             transform: translateX(0);
             color: #059669;
           }
-
           60% {
             transform: translateX(-10px);
             color: #7c3aed;
           }
-
           80% {
             transform: translateX(0);
             color: #1d4ed8;
@@ -318,22 +307,18 @@ export default function HomePage() {
               transform: translateX(0);
               color: #1d4ed8;
             }
-
             20% {
               transform: translateX(5px);
               color: #7c3aed;
             }
-
             40% {
               transform: translateX(0);
               color: #059669;
             }
-
             60% {
               transform: translateX(-5px);
               color: #7c3aed;
             }
-
             80% {
               transform: translateX(0);
               color: #1d4ed8;
@@ -354,8 +339,7 @@ export default function HomePage() {
         <header className="border-b border-blue-800 bg-blue-700 text-white shadow-lg">
           <div className="max-w-7xl mx-auto px-5 py-3">
             <div className="flex items-center justify-between gap-4">
-              {/* Logo */}
-              <a
+              <Link
                 href="/"
                 className="flex items-center gap-3 shrink-0"
                 aria-label="GPS World Egypt - أجهزة GPS وأجهزة جي بي اس"
@@ -369,44 +353,33 @@ export default function HomePage() {
                   priority
                   className="h-auto w-auto max-h-14"
                 />
-              </a>
+              </Link>
 
               {/* Desktop Menu */}
               <nav className="hidden lg:flex items-center gap-5 text-base font-bold">
-                <a href="/" className="hover:text-yellow-300 transition">
+                <Link href="/" className="hover:text-yellow-300 transition">
                   الرئيسية
-                </a>
-
+                </Link>
                 <a href="#products" className="hover:text-yellow-300 transition">
                   الأجهزة
                 </a>
-
                 <a href="#software" className="hover:text-yellow-300 transition">
                   السوفت وير
                 </a>
-
                 <a href="#recharge" className="hover:text-yellow-300 transition">
                   شحن النقاط
                 </a>
-
                 <a href="#why-us" className="hover:text-yellow-300 transition">
                   لماذا GPS World
                 </a>
-
                 <a href="#how-to-choose" className="hover:text-yellow-300 transition">
                   كيف تختار؟
                 </a>
-
                 <a href="#faq" className="hover:text-yellow-300 transition">
                   الأسئلة الشائعة
                 </a>
-
-                <a href="#contact" className="hover:text-yellow-300 transition">
-                  تواصل معنا
-                </a>
               </nav>
 
-              {/* Desktop WhatsApp */}
               <a
                 href={whatsappBaseUrl}
                 target="_blank"
@@ -435,47 +408,35 @@ export default function HomePage() {
                 dir="rtl"
               >
                 <div className="flex flex-col gap-2">
-                  <a href="/" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
+                  <Link href="/" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
                     🏠 الرئيسية
-                  </a>
-
+                  </Link>
                   <a href="#products" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
                     📦 الأجهزة
                   </a>
-
                   <a href="#software" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
                     💻 السوفت وير
                   </a>
-
                   <a href="#recharge" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
                     💳 شحن النقاط
                   </a>
-
                   <a href="#why-us" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
                     ⭐ لماذا GPS World
                   </a>
-
                   <a href="#how-to-choose" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
                     🔎 كيف تختار؟
                   </a>
-
                   <a href="#faq" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
                     ❓ الأسئلة الشائعة
                   </a>
-
-                  <a href="#contact" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-bold hover:bg-blue-800 transition">
-                    📞 تواصل معنا
-                  </a>
-
-                  <a
+                  <Link
                     href="/solutions-gps"
                     onClick={closeMobileMenu}
                     className="rounded-xl px-4 py-3 text-center font-bold transition hover:brightness-110"
                     style={{ backgroundColor: "#0f766e", color: "#ffffff" }}
                   >
                     📚 شرح وحلول GPS
-                  </a>
-
+                  </Link>
                   <a
                     href={whatsappBaseUrl}
                     target="_blank"
@@ -497,7 +458,6 @@ export default function HomePage() {
             <p className="text-blue-700 font-bold text-lg mb-4">
               GPS World Egypt
             </p>
-
             <h1 className="animate-hero-title text-4xl md:text-5xl font-extrabold leading-tight">
               أجهزة GPS وتتبع السيارات والمركبات في مصر
             </h1>
@@ -509,7 +469,6 @@ export default function HomePage() {
               >
                 مشاهدة أجهزة GPS
               </a>
-
               <a
                 href={whatsappBaseUrl}
                 target="_blank"
@@ -518,30 +477,22 @@ export default function HomePage() {
               >
                 تواصل معنا على واتساب
               </a>
-
-              <a
+              <Link
                 href="/comparison"
                 className="rounded-xl px-7 py-4 font-extrabold text-lg shadow-lg ring-2 ring-orange-300 transition hover:ring-orange-400"
-                style={{
-                  backgroundColor: "#f97316",
-                  color: "#ffffff",
-                }}
+                style={{ backgroundColor: "#f97316", color: "#ffffff" }}
               >
                 <span className="animate-comparison">
                   ⚖️ قارن بين أجهزة GPS
                 </span>
-              </a>
-
-              <a
+              </Link>
+              <Link
                 href="/solutions-gps"
                 className="rounded-xl px-7 py-4 font-extrabold text-lg shadow-lg transition hover:brightness-110"
-                style={{
-                  backgroundColor: "#0f766e",
-                  color: "#ffffff",
-                }}
+                style={{ backgroundColor: "#0f766e", color: "#ffffff" }}
               >
                 📚 شرح وحلول GPS
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -552,7 +503,6 @@ export default function HomePage() {
             <h2 className="text-3xl md:text-4xl font-extrabold">
               أجهزة GPS وأجهزة جي بي اس المتوفرة
             </h2>
-
             <p className="mt-5 text-lg leading-9 text-gray-800">
               مجموعة من أجهزة GPS وأجهزة جي بي اس لتتبع السيارات والمركبات،
               تشمل أجهزة 2G و4G وأجهزة OBD وأجهزة مناسبة لاستخدامات متعددة.
@@ -567,9 +517,7 @@ export default function HomePage() {
                 "مرحبًا، أريد معرفة سعر جهاز GPS موديل " + device.name;
 
               const whatsappUrl =
-                whatsappBaseUrl +
-                "?text=" +
-                encodeURIComponent(whatsappMessage);
+                whatsappBaseUrl + "?text=" + encodeURIComponent(whatsappMessage);
 
               return (
                 <div
@@ -595,12 +543,16 @@ export default function HomePage() {
                     {device.name}
                   </h3>
 
-                  <a
+                  <p className="mt-3 text-gray-700 leading-7">
+                    {device.description}
+                  </p>
+
+                  <Link
                     href={"/devices/" + device.id}
                     className="mt-5 w-full border border-blue-600 text-blue-700 py-3 rounded-xl hover:bg-blue-50 block text-center font-bold text-lg"
                   >
                     تفاصيل الجهاز
-                  </a>
+                  </Link>
 
                   <a
                     href={whatsappUrl}
@@ -618,143 +570,63 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SEO Content */}
-        <section className="bg-gray-50 py-16 px-5" dir="rtl">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-extrabold text-center">
-              أجهزة جي بي اس وأجهزة GPS في مصر لتتبع السيارات والمركبات
+        {/* Upcoming Devices */}
+        <section className="mx-auto max-w-7xl px-5 pb-16" dir="rtl">
+          <div className="text-center">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-blue-950">
+              أجهزة GPS قريبًا
             </h2>
-
-            <div className="mt-8 text-gray-900 font-semibold text-lg leading-9 text-right">
-              <p>
-                إذا كنت تبحث عن أجهزة جي بي اس أو جهاز GPS لتتبع السيارة أو
-                جهاز تتبع سيارات في مصر، فإن اختيار الجهاز المناسب يعتمد على
-                نوع المركبة وطريقة الاستخدام وشبكة الاتصال والوظائف التي
-                تحتاج إليها.
-              </p>
-
-              <p className="mt-5">
-                أجهزة GPS هي من الحلول المستخدمة لمتابعة السيارات والمركبات
-                ومعرفة موقعها وحركتها، وتوجد موديلات مختلفة تناسب الاستخدام
-                الشخصي والتجاري ومتابعة المركبات والأساطيل.
-              </p>
-
-              <p className="mt-5">
-                توفر أجهزة GPS إمكانية معرفة موقع السيارة ومتابعة الحركة
-                والرحلات، وبعض الأجهزة توفر وظائف إضافية مثل الإنذار أو
-                التحكم في بعض دوائر السيارة أو الاستماع إلى ما يدور داخل
-                المركبة حسب إمكانيات الجهاز وطريقة تركيبه.
-              </p>
-
-              <p className="mt-5">
-                تتوفر أجهزة مناسبة للسيارات والموتوسيكلات والتروسيكلات
-                والمركبات المختلفة، كما توجد أجهزة تعمل على شبكات 2G وأجهزة
-                أحدث تعمل على 4G، لذلك من المهم اختيار جهاز جي بي اس مناسب
-                قبل التركيب.
-              </p>
-
-              <p className="mt-5">
-                إذا كنت تبحث عن جهاز GPS للسيارات في مصر، يمكنك الاطلاع على
-                الموديلات المختلفة مثل GT06N وEV402 وEV404 وJ16PRO Max وAK300
-                وB100 وEV505 وTK303 وأجهزة OBD وغيرها، ثم اختيار الجهاز حسب
-                احتياجاتك الفعلية.
-              </p>
-
-              <p className="mt-5">
-                في GPS World Egypt نساعدك في اختيار جهاز GPS أو جهاز جي بي اس
-                المناسب حسب نوع المركبة والاستخدام المطلوب، مع إمكانية
-                التركيب والمتابعة وشرح طريقة استخدام الجهاز.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Why Us */}
-        <section id="why-us" className="py-16 px-5" dir="rtl">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-center">
-              لماذا تختار GPS World Egypt؟
-            </h2>
-
-            <p className="mt-5 text-lg leading-9 text-gray-800 text-center max-w-4xl mx-auto">
-              هدفنا توفير أجهزة GPS وأجهزة جي بي اس مناسبة للاستخدام الحقيقي،
-              مع شرح واضح للجهاز وطريقة الاستخدام والمساعدة في اختيار الحل
-              المناسب.
+            <p className="mt-4 text-lg leading-8 text-gray-700">
+              أجهزة جديدة سيتم الإعلان عن تفاصيلها قريبًا.
             </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-              <div className="rounded-2xl border p-6 bg-white shadow-sm">
-                <h3 className="text-xl font-extrabold">أجهزة متعددة</h3>
-                <p className="mt-3 text-lg leading-8">
-                  مجموعة متنوعة من أجهزة GPS لتناسب السيارات والمركبات
-                  والاستخدامات المختلفة.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border p-6 bg-white shadow-sm">
-                <h3 className="text-xl font-extrabold">شرح ومساعدة</h3>
-                <p className="mt-3 text-lg leading-8">
-                  نساعدك على فهم الجهاز وطريقة استخدامه وتشغيله ومتابعته
-                  من الهاتف.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border p-6 bg-white shadow-sm">
-                <h3 className="text-xl font-extrabold">تركيب</h3>
-                <p className="mt-3 text-lg leading-8">
-                  إمكانية تركيب أجهزة GPS في مكاننا أو تركيب الجهاز في
-                  موقع العميل حسب الاتفاق.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border p-6 bg-white shadow-sm">
-                <h3 className="text-xl font-extrabold">متابعة بعد التركيب</h3>
-                <p className="mt-3 text-lg leading-8">
-                  لا يتوقف دورنا عند بيع الجهاز، بل نساعد العميل في فهم
-                  الجهاز وطريقة التعامل معه.
-                </p>
-              </div>
-            </div>
           </div>
-        </section>
 
-        {/* How To Choose */}
-        <section id="how-to-choose" className="bg-gray-50 py-16 px-5" dir="rtl">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-center">
-              كيف تختار جهاز GPS المناسب؟
-            </h2>
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {[
+              {
+                id: "coming-satellite",
+                icon: "🛰️",
+                color: "border-blue-200 bg-blue-50",
+              },
+              {
+                id: "coming-signal",
+                icon: "📡",
+                color: "border-violet-200 bg-violet-50",
+              },
+              {
+                id: "coming-location",
+                icon: "📍",
+                color: "border-emerald-200 bg-emerald-50",
+              },
+            ].map((device) => (
+              <div
+                key={device.id}
+                className={`rounded-2xl border p-7 text-center shadow-md transition hover:-translate-y-1 hover:shadow-xl ${device.color}`}
+              >
+                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-white text-5xl shadow-sm">
+                  {device.icon}
+                </div>
 
-            <div className="mt-8 text-lg leading-9 text-gray-900">
-              <p>
-                اختيار جهاز GPS أو جهاز جي بي اس لا يعتمد على اسم الجهاز فقط،
-                ولكن يعتمد على نوع السيارة أو المركبة وطريقة الاستخدام
-                والوظائف التي تريدها.
-              </p>
+                <span className="mt-5 inline-block rounded-full bg-amber-100 px-4 py-1.5 text-sm font-bold text-amber-800">
+                  قريبًا
+                </span>
 
-              <ul className="mt-6 list-disc pr-7 space-y-3">
-                <li>
-                  إذا كنت تريد متابعة موقع السيارة وحركتها فقط، يمكن اختيار
-                  جهاز GPS عملي مناسب للاستخدام الأساسي.
-                </li>
-                <li>
-                  إذا كنت تحتاج إلى شبكة أحدث، يمكن اختيار جهاز يعمل على
-                  شبكة 4G حسب التغطية ونظام الجهاز.
-                </li>
-                <li>
-                  بعض الأجهزة توفر وظائف تحكم أو إنذار إضافية حسب الموديل
-                  وطريقة التركيب.
-                </li>
-                <li>
-                  أجهزة OBD مناسبة لمن يريد تركيبًا سريعًا في السيارات التي
-                  تحتوي على منفذ OBD مناسب.
-                </li>
-                <li>
-                  للمركبات ذات أنظمة الكهرباء المختلفة يجب التأكد من مدى
-                  جهد التشغيل المناسب للجهاز قبل التركيب.
-                </li>
-              </ul>
-            </div>
+                <h3 className="mt-4 text-2xl font-extrabold text-blue-950">
+                  جهاز جديد
+                </h3>
+
+                <p className="mt-3 leading-7 text-gray-700">
+                  تفاصيل الموديل ومميزاته سيتم الإعلان عنها بعد اعتماد البيانات.
+                </p>
+
+                <Link
+                  href={`/devices/${device.id}`}
+                  className="mt-5 block w-full rounded-xl border border-blue-700 bg-white px-4 py-3 text-center font-bold text-blue-800 transition hover:bg-blue-700 hover:text-white"
+                >
+                  اعرف التفاصيل
+                </Link>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -764,10 +636,9 @@ export default function HomePage() {
             <h2 className="text-3xl md:text-4xl font-extrabold text-center">
               الأسئلة الشائعة عن أجهزة GPS وأجهزة جي بي اس
             </h2>
-
             <p className="mt-5 text-lg leading-9 text-gray-800 text-center">
-              إجابات على بعض الأسئلة التي يبحث عنها العملاء قبل شراء أو
-              تركيب جهاز GPS أو جهاز جي بي اس لتتبع السيارات والمركبات.
+              إجابات على بعض الأسئلة التي يبحث عنها العملاء قبل شراء أو تركيب
+              جهاز GPS أو جهاز جي بي اس لتتبع السيارات والمركبات.
             </p>
 
             <div className="mt-10 space-y-5">
@@ -788,40 +659,17 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Software */}
-        <section id="software" className="bg-gray-50 py-16 px-5" dir="rtl">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-center">
-              متابعة جهاز GPS من الهاتف
-            </h2>
-
-            <p className="mt-6 text-lg leading-9 text-gray-900 text-right">
-              بعد تركيب جهاز GPS وتوصيله بالشبكة والنظام المناسب، يستطيع
-              المستخدم متابعة المركبة من الهاتف من خلال التطبيق أو منصة
-              المتابعة الخاصة بالجهاز. ويمكن حسب نوع الجهاز معرفة الموقع
-              الحالي ومتابعة الحركة والرحلات وبعض التنبيهات والوظائف الأخرى.
-            </p>
-
-            <p className="mt-5 text-lg leading-9 text-gray-900 text-right">
-              تختلف طريقة الإعداد والأوامر من جهاز إلى آخر، ولذلك يجب
-              استخدام الإعدادات والأوامر المناسبة للموديل المستخدم.
-            </p>
-          </div>
-        </section>
-
         {/* Recharge */}
         <section id="recharge" className="py-14 px-5" dir="rtl">
           <div className="max-w-5xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-extrabold">
               شحن نقاط السيرفرات
             </h2>
-
             <p className="mt-5 text-lg leading-9 text-gray-800">
               لشحن نقاط السيرفر أو الاستفسار عن الباقات وتجديد خدمة المتابعة،
-              تواصل معنا مباشرة على واتساب وسنساعدك في معرفة المطلوب حسب
-              الجهاز والحساب المستخدم.
+              تواصل معنا مباشرة على واتساب وسنساعدك في معرفة المطلوب حسب الجهاز
+              والحساب المستخدم.
             </p>
-
             <a
               href={
                 whatsappBaseUrl +
@@ -839,39 +687,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contact */}
-        <section id="contact" className="py-16 px-5" dir="rtl">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-extrabold">
-              تواصل معنا
-            </h2>
-
-            <p className="mt-5 text-lg leading-9 text-gray-800">
-              لو محتاج تعرف سعر جهاز GPS معين أو محتار تختار أنهي جهاز
-              لسيارتك أو مركبتك، ابعتلنا اسم الموديل أو نوع المركبة وسنساعدك
-              في اختيار الجهاز المناسب.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-              <a
-                href={whatsappBaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xl bg-green-600 px-7 py-4 text-white font-bold text-lg hover:bg-green-700"
-              >
-                تواصل معنا على واتساب
-              </a>
-
-              <a
-                href="tel:01006687163"
-                className="rounded-xl bg-blue-600 px-7 py-4 text-white font-bold text-lg hover:bg-blue-700"
-              >
-                اتصل بنا: 01006687163
-              </a>
-            </div>
-          </div>
-        </section>
-
         {/* Footer */}
         <footer className="bg-gray-900 text-white py-10 px-5" dir="rtl">
           <div className="max-w-7xl mx-auto">
@@ -879,9 +694,8 @@ export default function HomePage() {
               <div>
                 <h3 className="text-xl font-extrabold">GPS World Egypt</h3>
                 <p className="mt-4 text-lg leading-8 text-gray-200">
-                  متخصصون في أجهزة GPS وأجهزة جي بي اس وتتبع السيارات
-                  والمركبات في مصر، مع توفير المساعدة في اختيار الجهاز
-                  والتركيب والمتابعة.
+                  متخصصون في أجهزة GPS وأجهزة جي بي اس وتتبع السيارات والمركبات
+                  في مصر، مع توفير المساعدة في اختيار الجهاز والتركيب والمتابعة.
                 </p>
               </div>
 
@@ -889,9 +703,9 @@ export default function HomePage() {
                 <h3 className="text-xl font-extrabold">روابط مهمة</h3>
                 <ul className="mt-4 space-y-3 text-lg">
                   <li>
-                    <a href="/" className="hover:text-blue-300">
+                    <Link href="/" className="hover:text-blue-300">
                       الرئيسية
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a href="#products" className="hover:text-blue-300">
@@ -919,21 +733,15 @@ export default function HomePage() {
                     </a>
                   </li>
                   <li>
-                    <a href="/solutions-gps" className="hover:text-blue-300">
+                    <Link href="/solutions-gps" className="hover:text-blue-300">
                       📚 شرح وحلول GPS
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#contact" className="hover:text-blue-300">
-                      تواصل معنا
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
 
               <div>
                 <h3 className="text-xl font-extrabold">تواصل معنا</h3>
-
                 <p className="mt-4 text-lg leading-8">
                   الهاتف:{" "}
                   <a
@@ -943,7 +751,6 @@ export default function HomePage() {
                     01006687163
                   </a>
                 </p>
-
                 <p className="mt-2 text-lg leading-8">
                   واتساب:{" "}
                   <a
@@ -955,14 +762,12 @@ export default function HomePage() {
                     تواصل معنا
                   </a>
                 </p>
-
                 <p className="mt-2 text-lg leading-8">القاهرة - مصر</p>
               </div>
             </div>
 
             <div className="border-t border-gray-700 mt-8 pt-6 text-center text-lg">
-              © {new Date().getFullYear()} GPS World Egypt - جميع الحقوق
-              محفوظة.
+              © {new Date().getFullYear()} GPS World Egypt - جميع الحقوق محفوظة.
             </div>
           </div>
         </footer>

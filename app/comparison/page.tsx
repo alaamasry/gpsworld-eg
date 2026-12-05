@@ -1,6 +1,6 @@
 "use client";
-
 import Link from "next/link";
+
 import { useState } from "react";
 
 const devices = [
@@ -30,255 +30,142 @@ export default function ComparisonPage() {
     secondDevice !== "" &&
     firstDevice !== secondDevice;
 
+  const selectStyle: React.CSSProperties = {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "16px",
+    border: "1px solid #cbd5e1",
+    borderRadius: "12px",
+    background: "#ffffff",
+    color: "#172554",
+    fontSize: "16px",
+    fontWeight: 700,
+  };
+
   return (
     <main
+      dir="rtl"
       style={{
         minHeight: "100vh",
+        boxSizing: "border-box",
         background: "#f5f7fb",
-        padding: "32px 16px 60px",
+        padding: "40px 16px",
+        color: "#172554",
       }}
     >
+      {/* صندوق اختيار ومقارنة الأجهزة */}
       <div
         style={{
-          width: "100%",
-          maxWidth: "850px",
+          maxWidth: "760px",
           margin: "0 auto",
+          padding: "28px 22px",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          borderRadius: "24px",
+          boxShadow: "0 8px 30px rgba(15, 23, 42, 0.07)",
         }}
       >
-        {/* العنوان */}
-        <div
-          style={{
-            textAlign: "center",
-            marginBottom: "30px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: "34px",
-              marginBottom: "10px",
-            }}
-          >
+        <header style={{ textAlign: "center", marginBottom: "30px" }}>
+          <div style={{ fontSize: "42px", marginBottom: "10px" }}>
             ⚖️
           </div>
 
           <h1
             style={{
-              margin: 0,
-              color: "#172554",
-              fontSize: "clamp(28px, 6vw, 42px)",
+              fontSize: "clamp(26px, 5vw, 38px)",
+              lineHeight: 1.6,
               fontWeight: 900,
+              margin: 0,
             }}
           >
-            مقارنة أجهزة GPS
+            قارن بين أجهزة GPS
           </h1>
 
           <p
             style={{
-              marginTop: "12px",
-              marginBottom: 0,
-              color: "#475569",
-              fontSize: "17px",
-              lineHeight: 1.8,
+              color: "#64748b",
+              fontSize: "16px",
+              lineHeight: 2,
+              margin: "10px 0 0",
             }}
           >
-            اختار أي جهازين وشوف الفرق بينهم بسهولة
+            اختار جهازين واعرف الفرق بينهما بالتفصيل قبل ما تقرر
+            الجهاز الأنسب ليك.
           </p>
-        </div>
+        </header>
 
-        {/* الجهاز الأول */}
-        <section
-          style={{
-            background: "#ffffff",
-            borderRadius: "20px",
-            padding: "22px",
-            marginBottom: "18px",
-            boxShadow: "0 8px 25px rgba(15, 23, 42, 0.08)",
-            border: "1px solid #e2e8f0",
-          }}
-        >
+        {/* اختيار الجهاز الأول */}
+        <div style={{ marginBottom: "22px" }}>
           <label
             htmlFor="first-device"
             style={{
               display: "block",
-              color: "#172554",
-              fontSize: "20px",
               fontWeight: 800,
-              marginBottom: "12px",
+              marginBottom: "10px",
+              fontSize: "17px",
             }}
           >
             الجهاز الأول
           </label>
 
-          <div style={{ position: "relative" }}>
-            <select
-              id="first-device"
-              value={firstDevice}
-              onChange={(e) => {
-                setFirstDevice(e.target.value);
+          <select
+            id="first-device"
+            value={firstDevice}
+            onChange={(event) => {
+              const selected = event.target.value;
+              setFirstDevice(selected);
 
-                if (e.target.value === secondDevice) {
-                  setSecondDevice("");
-                }
-              }}
-              style={{
-                width: "100%",
-                appearance: "none",
-                WebkitAppearance: "none",
-                background: "#f8fafc",
-                border: "2px solid #cbd5e1",
-                borderRadius: "14px",
-                padding: "17px 50px 17px 16px",
-                fontSize: "17px",
-                fontWeight: 700,
-                color: firstDevice ? "#172554" : "#64748b",
-                outline: "none",
-                cursor: "pointer",
-              }}
-            >
-              <option value="">اختار الجهاز الأول</option>
+              if (selected === secondDevice) {
+                setSecondDevice("");
+              }
+            }}
+            style={selectStyle}
+          >
+            <option value="">اختار الجهاز الأول</option>
 
-              {devices.map((device) => (
-                <option key={device.slug} value={device.slug}>
-                  {device.name}
-                </option>
-              ))}
-            </select>
+            {devices.map((device) => (
+              <option key={device.slug} value={device.slug}>
+                {device.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-            <span
-              style={{
-                position: "absolute",
-                left: "18px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                pointerEvents: "none",
-                fontSize: "20px",
-                color: "#172554",
-                fontWeight: 900,
-              }}
-            >
-              ▼
-            </span>
-          </div>
-        </section>
-
-        {/* الجهاز الثاني */}
-        <section
-          style={{
-            background: "#ffffff",
-            borderRadius: "20px",
-            padding: "22px",
-            marginBottom: "24px",
-            boxShadow: "0 8px 25px rgba(15, 23, 42, 0.08)",
-            border: "1px solid #e2e8f0",
-          }}
-        >
+        {/* اختيار الجهاز الثاني */}
+        <div style={{ marginBottom: "24px" }}>
           <label
             htmlFor="second-device"
             style={{
               display: "block",
-              color: "#172554",
-              fontSize: "20px",
               fontWeight: 800,
-              marginBottom: "12px",
+              marginBottom: "10px",
+              fontSize: "17px",
             }}
           >
             الجهاز الثاني
           </label>
 
-          <div style={{ position: "relative" }}>
-            <select
-              id="second-device"
-              value={secondDevice}
-              onChange={(e) => setSecondDevice(e.target.value)}
-              style={{
-                width: "100%",
-                appearance: "none",
-                WebkitAppearance: "none",
-                background: "#f8fafc",
-                border: "2px solid #cbd5e1",
-                borderRadius: "14px",
-                padding: "17px 50px 17px 16px",
-                fontSize: "17px",
-                fontWeight: 700,
-                color: secondDevice ? "#172554" : "#64748b",
-                outline: "none",
-                cursor: "pointer",
-              }}
-            >
-              <option value="">اختار الجهاز الثاني</option>
-
-              {devices.map((device) => (
-                <option
-                  key={device.slug}
-                  value={device.slug}
-                  disabled={device.slug === firstDevice}
-                >
-                  {device.name}
-                </option>
-              ))}
-            </select>
-
-            <span
-              style={{
-                position: "absolute",
-                left: "18px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                pointerEvents: "none",
-                fontSize: "20px",
-                color: "#172554",
-                fontWeight: 900,
-              }}
-            >
-              ▼
-            </span>
-          </div>
-        </section>
-
-        {/* ملخص الاختيار */}
-        {(firstDevice || secondDevice) && (
-          <div
-            style={{
-              background: "#172554",
-              borderRadius: "20px",
-              padding: "22px",
-              marginBottom: "20px",
-              textAlign: "center",
-              boxShadow: "0 10px 30px rgba(15, 23, 42, 0.18)",
-            }}
+          <select
+            id="second-device"
+            value={secondDevice}
+            onChange={(event) => setSecondDevice(event.target.value)}
+            style={selectStyle}
           >
-            <p
-              style={{
-                margin: "0 0 10px",
-                color: "#bfdbfe",
-                fontSize: "15px",
-                fontWeight: 700,
-              }}
-            >
-              الأجهزة المختارة
-            </p>
+            <option value="">اختار الجهاز الثاني</option>
 
-            <div
-              style={{
-                color: "#ffffff",
-                fontSize: "20px",
-                fontWeight: 900,
-              }}
-            >
-              {firstDevice
-                ? devices.find((d) => d.slug === firstDevice)?.name
-                : "لم يتم اختيار الجهاز الأول"}
+            {devices.map((device) => (
+              <option
+                key={device.slug}
+                value={device.slug}
+                disabled={device.slug === firstDevice}
+              >
+                {device.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-              {"  ×  "}
-
-              {secondDevice
-                ? devices.find((d) => d.slug === secondDevice)?.name
-                : "لم يتم اختيار الجهاز الثاني"}
-            </div>
-          </div>
-        )}
-
-        {/* زر المقارنة */}
+        {/* زر بدء المقارنة */}
         {canCompare ? (
           <Link
             href={`/comparison/${firstDevice}/${secondDevice}`}
@@ -294,7 +181,7 @@ export default function ComparisonPage() {
               padding: "18px 20px",
               fontSize: "19px",
               fontWeight: 900,
-              boxShadow: "0 8px 20px rgba(15, 23, 42, 0.2)",
+              boxShadow: "0 8px 20px rgba(23, 37, 84, 0.18)",
             }}
           >
             ⚖️ ابدأ المقارنة
@@ -305,17 +192,58 @@ export default function ComparisonPage() {
               width: "100%",
               boxSizing: "border-box",
               textAlign: "center",
-              background: "#e2e8f0",
+              background: "#f1f5f9",
               color: "#64748b",
               borderRadius: "16px",
               padding: "18px 20px",
-              fontSize: "18px",
-              fontWeight: 800,
+              fontSize: "16px",
+              fontWeight: 700,
             }}
           >
             اختار جهازين مختلفين لبدء المقارنة
           </div>
         )}
+      </div>
+
+      {/* زر شرح وحلول GPS خارج صندوق المقارنة */}
+      <div
+        style={{
+          maxWidth: "760px",
+          width: "100%",
+          margin: "16px auto 0",
+        }}
+      >
+        <Link
+          href="/solutions-gps"
+          style={{
+            display: "block",
+            width: "100%",
+            boxSizing: "border-box",
+            textAlign: "center",
+            textDecoration: "none",
+            background: "#0f766e",
+            color: "#ffffff",
+            borderRadius: "16px",
+            padding: "18px 20px",
+            fontSize: "19px",
+            fontWeight: 900,
+            boxShadow: "0 8px 20px rgba(15, 118, 110, 0.2)",
+          }}
+        >
+          📚 شرح وحلول GPS
+        </Link>
+
+        <p
+          style={{
+            textAlign: "center",
+            color: "#64748b",
+            fontSize: "14px",
+            lineHeight: 1.9,
+            marginTop: "12px",
+          }}
+        >
+          شروحات وحلول لمشاكل أجهزة التتبع GPS، في مكان واحد.
+        </p>
       </div>
     </main>
   );

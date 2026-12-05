@@ -1,10 +1,12 @@
+
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 const inputClass =
-  "w-full border-2 border-gray-400 rounded-lg px-4 py-3 text-black caret-blue-900 placeholder:text-gray-500 bg-white opacity-100 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-200";
+  "w-full border-2 border-gray-400 rounded-lg px-4 py-3 !text-black caret-blue-900 placeholder:!text-gray-500 bg-white opacity-100 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-200";
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
@@ -65,7 +67,7 @@ export default function RegisterPage() {
       setMessage(
         data.session
           ? "تم إنشاء الحساب. سيظل طلبك قيد مراجعة الإدارة حتى الموافقة عليه."
-          : "تم إرسال طلب التسجيل. راجع بريدك الإلكتروني لتأكيده، وبعد التأكيد سيظل الحساب قيد المراجعة حتى موافقة الإدارة."
+          : "تم إرسال طلب التسجيل. راجع بريدك الإلكتروني واضغط رابط التأكيد. بعد التأكيد، سيظل الحساب قيد المراجعة حتى موافقة الإدارة."
       );
 
       setFullName("");
@@ -103,6 +105,7 @@ export default function RegisterPage() {
             </label>
             <input
               id="fullName"
+              name="fullName"
               type="text"
               autoComplete="name"
               placeholder="اكتب اسمك بالكامل"
@@ -110,6 +113,12 @@ export default function RegisterPage() {
               onChange={(e) => setFullName(e.target.value)}
               required
               className={inputClass}
+              style={{
+                color: "#000000",
+                backgroundColor: "#ffffff",
+                WebkitTextFillColor: "#000000",
+                caretColor: "#172554",
+              }}
             />
           </div>
 
@@ -122,6 +131,7 @@ export default function RegisterPage() {
             </label>
             <input
               id="phone"
+              name="phone"
               type="tel"
               autoComplete="tel"
               placeholder="اكتب رقم الموبايل"
@@ -129,6 +139,12 @@ export default function RegisterPage() {
               onChange={(e) => setPhone(e.target.value)}
               required
               className={inputClass}
+              style={{
+                color: "#000000",
+                backgroundColor: "#ffffff",
+                WebkitTextFillColor: "#000000",
+                caretColor: "#172554",
+              }}
             />
           </div>
 
@@ -141,6 +157,7 @@ export default function RegisterPage() {
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               autoComplete="email"
               placeholder="example@email.com"
@@ -148,6 +165,12 @@ export default function RegisterPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className={inputClass}
+              style={{
+                color: "#000000",
+                backgroundColor: "#ffffff",
+                WebkitTextFillColor: "#000000",
+                caretColor: "#172554",
+              }}
             />
           </div>
 
@@ -160,6 +183,7 @@ export default function RegisterPage() {
             </label>
             <input
               id="password"
+              name="password"
               type="password"
               autoComplete="new-password"
               placeholder="6 أحرف أو أرقام على الأقل"
@@ -168,6 +192,12 @@ export default function RegisterPage() {
               minLength={6}
               required
               className={inputClass}
+              style={{
+                color: "#000000",
+                backgroundColor: "#ffffff",
+                WebkitTextFillColor: "#000000",
+                caretColor: "#172554",
+              }}
             />
           </div>
 
@@ -194,15 +224,15 @@ export default function RegisterPage() {
         )}
 
         <div className="text-center mt-6">
-          <a href="/login" className="text-blue-700 hover:underline">
+          <Link href="/login" className="text-blue-700 hover:underline">
             لديك حساب؟ تسجيل الدخول
-          </a>
+          </Link>
         </div>
 
         <div className="text-center mt-3">
-          <a href="/" className="text-gray-600 hover:underline">
+          <Link href="/" className="text-gray-600 hover:underline">
             العودة للرئيسية
-          </a>
+          </Link>
         </div>
       </section>
     </main>

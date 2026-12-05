@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import DeviceGallery from "../DeviceGallery";
 
@@ -257,7 +258,7 @@ export default function W15LPage() {
         <header className="sticky top-0 z-50 bg-blue-950 text-white shadow-lg">
           <div className="mx-auto max-w-7xl px-5 py-4">
             <div className="flex items-center justify-between gap-4">
-              <a
+              <Link
                 href="/"
                 className="flex flex-col leading-tight transition hover:text-yellow-300"
               >
@@ -268,14 +269,14 @@ export default function W15LPage() {
                 <span className="mt-1 text-xs text-blue-200 md:text-sm">
                   حلول التتبع والمراقبة GPS
                 </span>
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/#products"
                 className="rounded-xl bg-blue-900 px-4 py-3 font-bold transition hover:bg-blue-800"
               >
                 📡 الأجهزة
-              </a>
+              </Link>
             </div>
           </div>
         </header>
@@ -283,12 +284,12 @@ export default function W15LPage() {
         {/* BACK */}
 
         <div className="mx-auto max-w-7xl px-5 pt-6">
-          <a
+          <Link
             href="/#products"
             className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-5 py-3 font-bold text-white shadow-md transition hover:bg-blue-800"
           >
             ← العودة إلى الأجهزة
-          </a>
+          </Link>
         </div>
 
         {/* HERO */}
@@ -1077,12 +1078,12 @@ export default function W15LPage() {
               والبطارية والمميزات والاستخدام المناسب لكل جهاز.
             </p>
 
-            <a
+            <Link
               href="/devices/compare"
               className="mt-8 inline-flex rounded-xl bg-yellow-400 px-8 py-4 text-lg font-extrabold text-blue-950 transition hover:bg-yellow-300"
             >
               🔍 مقارنة بين الأجهزة
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -1157,12 +1158,12 @@ export default function W15LPage() {
                 💬 اطلب الجهاز عبر واتساب
               </a>
 
-              <a
+              <Link
                 href="/#products"
                 className="rounded-xl bg-white px-8 py-4 text-lg font-bold text-blue-950 transition hover:bg-gray-100"
               >
                 📡 مشاهدة باقي الأجهزة
-              </a>
+              </Link>
             </div>
           </div>
         </section>

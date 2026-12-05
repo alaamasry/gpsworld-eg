@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import DeviceGallery from "../DeviceGallery";
 
@@ -239,10 +240,7 @@ export default function EV505Page() {
         <header className="sticky top-0 z-50 bg-blue-950 text-white shadow-lg">
           <div className="mx-auto max-w-7xl px-5 py-4">
             <div className="flex items-center justify-between gap-4">
-              <a
-                href="/"
-                className="flex flex-col leading-tight transition hover:text-yellow-300"
-              >
+              <Link href="/" className="flex flex-col leading-tight transition hover:text-yellow-300">
                 <span className="text-2xl font-extrabold md:text-3xl">
                   GPS World Egypt
                 </span>
@@ -250,26 +248,26 @@ export default function EV505Page() {
                 <span className="mt-1 text-xs text-blue-200 md:text-sm">
                   حلول التتبع والمراقبة GPS
                 </span>
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/#products"
                 className="shrink-0 rounded-xl bg-blue-900 px-4 py-3 font-bold transition hover:bg-blue-800"
               >
                 📡 الأجهزة
-              </a>
+              </Link>
             </div>
           </div>
         </header>
 
         {/* BACK */}
         <div className="mx-auto max-w-7xl px-5 pt-6">
-          <a
+          <Link
             href="/#products"
             className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-5 py-3 font-bold text-white shadow-md transition hover:bg-blue-800"
           >
             ← العودة إلى الأجهزة
-          </a>
+          </Link>
         </div>
 
         {/* HERO */}
@@ -593,12 +591,12 @@ export default function EV505Page() {
               بشكل واضح وتختار الجهاز الأنسب لاستخدامك.
             </p>
 
-            <a
+            <Link
               href="/devices/compare"
               className="mt-8 inline-flex rounded-xl bg-white px-8 py-4 text-lg font-bold text-blue-950 transition hover:bg-gray-100"
             >
               📊 مقارنة بين الأجهزة
-            </a>
+            </Link>
           </div>
         </section>
 

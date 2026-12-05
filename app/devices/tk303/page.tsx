@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import DeviceGallery from "../DeviceGallery";
 
@@ -269,7 +270,7 @@ export default function TK303Page() {
         <header className="sticky top-0 z-50 bg-blue-950 text-white shadow-lg">
           <div className="mx-auto max-w-7xl px-5 py-4">
             <div className="flex items-center justify-between gap-4">
-              <a
+              <Link
                 href="/"
                 className="flex flex-col leading-tight transition hover:text-yellow-300"
               >
@@ -280,14 +281,14 @@ export default function TK303Page() {
                 <span className="mt-1 text-xs text-blue-200 md:text-sm">
                   أجهزة GPS وحلول التتبع والمراقبة
                 </span>
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/#products"
                 className="shrink-0 rounded-xl bg-blue-900 px-4 py-3 font-bold transition hover:bg-blue-800"
               >
                 📡 الأجهزة
-              </a>
+              </Link>
             </div>
           </div>
         </header>
@@ -295,12 +296,12 @@ export default function TK303Page() {
         {/* BACK BUTTON */}
 
         <div className="mx-auto max-w-7xl px-5 pt-6">
-          <a
+          <Link
             href="/#products"
             className="inline-flex items-center gap-2 rounded-xl bg-blue-900 px-5 py-3 font-bold text-white shadow-md transition hover:bg-blue-800"
           >
             ← العودة إلى الأجهزة
-          </a>
+          </Link>
         </div>
 
         {/* HERO */}
@@ -659,12 +660,12 @@ export default function TK303Page() {
               مركبتك وطريقة الاستخدام والوظائف التي تحتاجها.
             </p>
 
-            <a
+            <Link
               href="/compare"
               className="mt-8 inline-flex items-center justify-center rounded-2xl bg-blue-950 px-8 py-4 text-lg font-extrabold text-white shadow-lg transition hover:bg-blue-900"
             >
               ⚖️ مقارنة بين الأجهزة
-            </a>
+            </Link>
           </div>
         </section>
 

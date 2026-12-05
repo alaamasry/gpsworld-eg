@@ -1,12 +1,16 @@
+
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 const inputClass =
-  "w-full border-2 border-gray-400 rounded-lg px-4 py-3 text-black caret-blue-900 placeholder:text-gray-500 bg-white opacity-100 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-200";
+  "w-full border-2 border-gray-400 rounded-lg px-4 py-3 !text-black caret-blue-900 placeholder:!text-gray-500 bg-white opacity-100 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-200";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -27,7 +31,7 @@ export default function LoginPage() {
       const { error } = await supabase.auth.resetPasswordForEmail(
         cleanEmail,
         {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
         }
       );
 
@@ -103,7 +107,7 @@ export default function LoginPage() {
       }
 
       setMessage(`أهلًا بك ${account.full_name} ❤️`);
-      window.location.assign("/account");
+      router.push("/account");
     } catch {
       setMessage("حدث خطأ غير متوقع أثناء تسجيل الدخول.");
     } finally {
@@ -135,6 +139,7 @@ export default function LoginPage() {
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               autoComplete="email"
               placeholder="البريد الإلكتروني"
@@ -142,6 +147,12 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className={inputClass}
+              style={{
+                color: "#000000",
+                backgroundColor: "#ffffff",
+                WebkitTextFillColor: "#000000",
+                caretColor: "#172554",
+              }}
             />
           </div>
 
@@ -154,6 +165,7 @@ export default function LoginPage() {
             </label>
             <input
               id="password"
+              name="password"
               type="password"
               autoComplete="current-password"
               placeholder="كلمة المرور"
@@ -161,6 +173,12 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               className={inputClass}
+              style={{
+                color: "#000000",
+                backgroundColor: "#ffffff",
+                WebkitTextFillColor: "#000000",
+                caretColor: "#172554",
+              }}
             />
           </div>
 
@@ -192,15 +210,15 @@ export default function LoginPage() {
         )}
 
         <div className="text-center mt-6">
-          <a href="/register" className="text-blue-700 hover:underline">
+          <Link href="/register" className="text-blue-700 hover:underline">
             ليس لديك حساب؟ إنشاء حساب
-          </a>
+          </Link>
         </div>
 
         <div className="text-center mt-3">
-          <a href="/" className="text-gray-600 hover:underline">
+          <Link href="/" className="text-gray-600 hover:underline">
             العودة للرئيسية
-          </a>
+          </Link>
         </div>
       </section>
     </main>

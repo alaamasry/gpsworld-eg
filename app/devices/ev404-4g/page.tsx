@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import DeviceGallery from "../DeviceGallery";
 
@@ -519,12 +520,12 @@ export default function EV404Page() {
               بشكل واضح وتختار الجهاز الأنسب لاستخدامك.
             </p>
 
-            <a
+            <Link
               href="/devices/compare"
               className="mt-7 inline-flex rounded-xl bg-white px-7 py-3 font-bold text-gray-950 transition hover:bg-gray-100"
             >
               مقارنة بين الأجهزة
-            </a>
+            </Link>
           </div>
         </div>
       </section>
