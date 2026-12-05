@@ -102,8 +102,17 @@ export const metadata: Metadata = {
     images: ["/images/logo-gps-world-egypt.png"],
   },
 
+  manifest: "/manifest.webmanifest",
+
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "GPS WORLD",
+  },
+
   icons: {
     icon: "/images/logo-gps-world-egypt.png",
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -118,3 +127,4 @@ export default function RootLayout({
     </html>
   );
 }
+

@@ -537,6 +537,13 @@ export default function HomePage() {
                   >
                     تفاصيل التحميل والتثبيت
                   </Link>
+
+                  <Link
+                    href="/iphone-install"
+                    className="rounded-xl bg-gray-900 px-7 py-4 text-center text-white font-extrabold text-lg shadow-lg transition hover:bg-black"
+                  >
+                     تثبيت على iPhone
+                  </Link>
                 </div>
 
                 <p className="mt-4 text-sm text-gray-500">
@@ -824,4 +831,5 @@ export default function HomePage() {
     </>
   );
 }
+
 
