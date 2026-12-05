@@ -497,6 +497,55 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* App Download */}
+        <section className="px-5 py-14 bg-blue-50" dir="rtl">
+          <div className="max-w-5xl mx-auto rounded-3xl border border-blue-200 bg-white p-7 md:p-10 shadow-xl">
+            <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-right">
+              <Image
+                src="/images/gps-world-app-icon.png"
+                alt="GPS WORLD EGYPT App"
+                width={180}
+                height={180}
+                className="w-36 h-36 md:w-44 md:h-44 rounded-3xl shadow-lg"
+              />
+
+              <div className="flex-1">
+                <span className="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-bold text-green-800">
+                  التطبيق الرسمي للأندرويد
+                </span>
+
+                <h2 className="mt-4 text-3xl md:text-4xl font-extrabold text-blue-950">
+                  تطبيق GPS WORLD EGYPT
+                </h2>
+
+                <p className="mt-4 text-lg leading-9 text-gray-700">
+                  أجهزة تتبع السيارات والمركبات ومعلوماتها وأسعارها في مكان واحد.
+                  تصفح الأجهزة والصور والتفاصيل وتواصل معنا بسهولة من هاتفك.
+                </p>
+
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href="https://github.com/alaamasry/gpsworld-eg/releases/latest/download/gps-world-egypt.apk"
+                    className="rounded-xl bg-green-600 px-7 py-4 text-center text-white font-extrabold text-lg shadow-lg transition hover:bg-green-700"
+                  >
+                    📲 حمّل التطبيق الآن
+                  </a>
+
+                  <Link
+                    href="/download"
+                    className="rounded-xl border-2 border-blue-600 px-7 py-4 text-center text-blue-700 font-bold text-lg transition hover:bg-blue-50"
+                  >
+                    تفاصيل التحميل والتثبيت
+                  </Link>
+                </div>
+
+                <p className="mt-4 text-sm text-gray-500">
+                  Android • تحميل مباشر • APK
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
         {/* Products */}
         <section id="products" className="max-w-7xl mx-auto py-16 px-5" dir="rtl">
           <div className="text-center max-w-4xl mx-auto">
@@ -775,3 +824,4 @@ export default function HomePage() {
     </>
   );
 }
+
