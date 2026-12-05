@@ -334,7 +334,7 @@ export default function HomePage() {
         }}
       />
 
-      <main className="min-h-screen bg-white text-gray-900">
+      <main className="min-h-screen bg-white text-gray-900 pb-24 lg:pb-0">
         {/* Header */}
         <header className="border-b border-blue-800 bg-blue-700 text-white shadow-lg">
           <div className="max-w-7xl mx-auto px-5 py-3">
@@ -827,9 +827,28 @@ export default function HomePage() {
             </div>
           </div>
         </footer>
+        {/* Mobile Bottom Navigation */}
+        <nav className="fixed bottom-0 inset-x-0 z-50 lg:hidden border-t border-gray-200 bg-white/95 backdrop-blur-md shadow-lg" dir="rtl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+          <div className="grid grid-cols-4 max-w-xl mx-auto">
+            <Link href="/" className="flex flex-col items-center justify-center gap-1 py-3 text-gray-700">
+              <span className="text-xl">🏠</span>
+              <span className="text-xs font-bold">الرئيسية</span>
+            </Link>
+            <a href="#products" className="flex flex-col items-center justify-center gap-1 py-3 text-gray-700">
+              <span className="text-xl">📦</span>
+              <span className="text-xs font-bold">الأجهزة</span>
+            </a>
+            <a href="#recharge" className="flex flex-col items-center justify-center gap-1 py-3 text-gray-700">
+              <span className="text-xl">💳</span>
+              <span className="text-xs font-bold">شحن النقاط</span>
+            </a>
+            <a href={whatsappBaseUrl} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center justify-center gap-1 py-3 text-green-700">
+              <span className="text-xl">💬</span>
+              <span className="text-xs font-bold">تواصل معنا</span>
+            </a>
+          </div>
+        </nav>
       </main>
     </>
   );
 }
-
-
