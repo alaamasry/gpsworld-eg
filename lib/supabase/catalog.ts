@@ -54,4 +54,3 @@ export async function getVisibleCatalogDevices(): Promise<CatalogDevice[]> {
 
   return data;
 }
-
