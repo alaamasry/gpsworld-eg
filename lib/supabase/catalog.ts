@@ -54,3 +54,23 @@ export async function getVisibleCatalogDevices(): Promise<CatalogDevice[]> {
 
   return data;
 }
+
+export async function getVisibleCatalogDeviceBySlug(
+  slug: string
+): Promise<CatalogDevice | null> {
+  const { data, error } = await createCatalogPublicClient()
+    .from("devices")
+    .select("id, slug, name, image_url, description, badge, price")
+    .eq("slug", slug)
+    .eq("is_visible", true)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Catalog device detail query failed:", error.message);
+    throw new Error("Unable to load the requested catalog device.", {
+      cause: error,
+    });
+  }
+
+  return data;
+}
