@@ -1,273 +1,178 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { createCatalogAdminClient } from "@/lib/supabase/catalog";
-import type { AdminCatalogDevice } from "@/lib/catalog-types";
-import {
-  addDevice,
-  updateDevicePrice,
-  updateDeviceVisibility,
-} from "./actions";
+import { createCatalogAdminClient } from "@/lib/supabase/catalog-admin";
+import { createSharedProductsClient, productColumns, sharedProductsConfigured, type SharedProduct } from "@/lib/supabase/shared-products";
+import { saveDevice } from "./actions";
 
 export const dynamic = "force-dynamic";
 
 const ADMIN_EMAIL = "alaamasryali@gmail.com";
 
-type AdminDevicesPageProps = {
+type Product = {
+  id: string;
+  slug: string;
+  name: string;
+  image_url: string;
+  description: string;
+  badge: string;
+  price: number | string | null;
+  is_visible: boolean;
+  sort_order: number;
+  category?: string | null;
+  annual_price?: number | null;
+  lifetime_price?: number | null;
+  price_note?: string | null;
+};
+
+type PageProps = {
   searchParams: Promise<{ result?: string }>;
 };
 
-const resultMessages: Record<string, string> = {
-  added: "تمت إضافة الجهاز بنجاح.",
-  "price-updated": "تم تحديث السعر بنجاح.",
-  "visibility-updated": "تم تحديث ظهور الجهاز بنجاح.",
-  changed: "لم يتم التحديث؛ ربما تم التعامل مع الجهاز بالفعل.",
-  invalid: "يرجى مراجعة البيانات المدخلة.",
-  error: "تعذر حفظ التغييرات. راجع سجل الأخطاء المحلي.",
+const messages: Record<string, string> = {
+  success: "تم حفظ الجهاز بنجاح.",
+  invalid: "راجع البيانات: الاسم والرابط والصورة مطلوبة، والسعر والترتيب يجب أن يكونا أرقامًا صحيحة.",
+  error: "تعذر الحفظ. تأكد من إنشاء جدول الأجهزة وأن الرابط غير مستخدم لجهاز آخر.",
+  missing: "الجهاز لم يعد موجودًا. حدّث الصفحة وحاول مرة أخرى.",
+  setup: "أضف إعدادات Supabase الخاصة بالأجهزة في إعدادات الاستضافة أولًا.",
 };
 
-const inputClassName =
-  "mt-2 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900";
-
-function formatPrice(price: AdminCatalogDevice["price"]) {
-  if (price === null) {
-    return "غير محدد";
-  }
-
-  return new Intl.NumberFormat("ar-EG", {
-    style: "currency",
-    currency: "EGP",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  }).format(Number(price));
+function DeviceFields({ product, shared }: { product?: Product; shared: boolean }) {
+  return (
+    <>
+      {product && <input type="hidden" name="id" value={product.id} />}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="grid gap-2 text-sm font-bold">
+          اسم الجهاز
+          <input name="name" required maxLength={120} defaultValue={product?.name ?? ""} className="rounded-xl border border-gray-300 px-3 py-3 font-normal" />
+        </label>
+        <label className="grid gap-2 text-sm font-bold">
+          رابط الصفحة (بالإنجليزية، مثل gt06n-2g)
+          <input name="slug" required pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" defaultValue={product?.slug ?? ""} className="rounded-xl border border-gray-300 px-3 py-3 font-normal" />
+        </label>
+        <label className="grid gap-2 text-sm font-bold">
+          {shared ? "رابط صورة المنتج أو مسارها" : "مسار الصورة داخل الموقع"}
+          <input name="image_url" required={!shared} placeholder="/images/gt06n2g.jpeg" defaultValue={product?.image_url ?? ""} className="rounded-xl border border-gray-300 px-3 py-3 font-normal" />
+        </label>
+        {shared ? <>
+          <label className="grid gap-2 text-sm font-bold">
+            الفئة
+            <select name="category" defaultValue={product?.category || "cars"} className="rounded-xl border px-3 py-3">
+              <option value="cars">أجهزة السيارات</option>
+              <option value="magnetic">الأجهزة المغناطيسية</option>
+              <option value="dashcam">داش كام</option>
+            </select>
+          </label>
+          <label className="grid gap-2 text-sm font-bold">
+            السعر السنوي
+            <input name="annual_price" type="number" min="0" step="0.01" defaultValue={product?.annual_price ?? ""} className="rounded-xl border px-3 py-3" />
+          </label>
+          <label className="grid gap-2 text-sm font-bold">
+            سعر مدى الحياة
+            <input name="lifetime_price" type="number" min="0" step="0.01" defaultValue={product?.lifetime_price ?? ""} className="rounded-xl border px-3 py-3" />
+          </label>
+          <label className="grid gap-2 text-sm font-bold">
+            ملاحظة السعر
+            <input name="price_note" defaultValue={product?.price_note ?? ""} className="rounded-xl border px-3 py-3" />
+          </label>
+        </> : <><label className="grid gap-2 text-sm font-bold">
+          السعر بالجنيه (اتركه فارغًا إذا كان السعر عند الطلب)
+          <input name="price" type="number" min="0" step="0.01" defaultValue={product?.price ?? ""} className="rounded-xl border border-gray-300 px-3 py-3 font-normal" />
+        </label>
+        <label className="grid gap-2 text-sm font-bold">
+          الشارة على الجهاز
+          <input name="badge" required maxLength={40} defaultValue={product?.badge ?? "متوفر"} className="rounded-xl border border-gray-300 px-3 py-3 font-normal" />
+        </label></>}
+        <label className="grid gap-2 text-sm font-bold">
+          ترتيب العرض
+          <input name="sort_order" type="number" min="0" step="1" defaultValue={product?.sort_order ?? 0} className="rounded-xl border border-gray-300 px-3 py-3 font-normal" />
+        </label>
+      </div>
+      <label className="grid gap-2 text-sm font-bold">
+        وصف الجهاز
+        <textarea name="description" maxLength={5000} rows={3} defaultValue={product?.description ?? ""} className="rounded-xl border border-gray-300 px-3 py-3 font-normal" />
+      </label>
+      <label className="flex items-center gap-3 text-sm font-bold">
+        <input name="is_visible" type="checkbox" defaultChecked={product?.is_visible ?? true} className="h-5 w-5 accent-blue-700" />
+        ظاهر في قائمة الأجهزة على الصفحة الرئيسية
+      </label>
+      <button type="submit" className="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">
+        {product ? "حفظ التعديلات" : "إضافة الجهاز"}
+      </button>
+    </>
+  );
 }
 
-export default async function AdminDevicesPage({
-  searchParams,
-}: AdminDevicesPageProps) {
-  const authClient = await createClient();
+export default async function AdminDevicesPage({ searchParams }: PageProps) {
+  const supabase = await createClient();
   const {
     data: { user },
     error: authError,
-  } = await authClient.auth.getUser();
+  } = await supabase.auth.getUser();
 
-  if (authError || !user) {
-    redirect("/login");
-  }
-
-  if (user.email?.toLowerCase() !== ADMIN_EMAIL) {
-    redirect("/");
-  }
+  if (authError || !user) redirect("/login");
+  if (user.email?.toLowerCase() !== ADMIN_EMAIL) redirect("/");
 
   const { result } = await searchParams;
-  const { data, error } = await createCatalogAdminClient()
-    .from("devices")
-    .select(
-      "id, slug, name, image_url, description, badge, price, is_visible, sort_order"
-    )
-    .order("sort_order", { ascending: true })
-    .order("name", { ascending: true });
-
-  if (error) {
-    console.error("Catalog device listing failed:", error.message);
-  }
-
-  const devices = (data ?? []) as AdminCatalogDevice[];
+  const shared = sharedProductsConfigured();
+  const sharedClient = shared ? createSharedProductsClient(true) : null;
+  const adminClient = createCatalogAdminClient();
+  const sharedResult = sharedClient
+    ? await sharedClient.from("products").select(productColumns).order("sort_order")
+    : null;
+  const { data, error } = shared
+    ? sharedResult
+      ? { data: ((sharedResult.data ?? []) as SharedProduct[]).map((p) => ({
+          ...p, slug: p.slug || p.id, image_url: p.image_url || "", description: p.description || "",
+          badge: "متوفر", is_visible: p.is_active,
+        })), error: sharedResult.error }
+      : { data: null, error: new Error("Shared product configuration is incomplete") }
+    : adminClient
+    ? await adminClient
+        .from("devices")
+        .select("id, slug, name, image_url, description, badge, price, is_visible, sort_order")
+        .order("sort_order", { ascending: true })
+    : { data: null, error: new Error("Catalog environment is not configured") };
 
   return (
-    <main
-      dir="rtl"
-      className="min-h-screen bg-gray-50 px-4 py-8 text-gray-800 sm:px-6"
-    >
+    <main dir="rtl" className="min-h-screen bg-gray-50 px-4 py-8 text-gray-800 sm:px-6">
       <section className="mx-auto max-w-5xl">
-        <header className="mb-8 rounded-2xl bg-white p-6 shadow-sm">
-          <h1 className="text-3xl font-extrabold text-blue-950">
-            إدارة الأجهزة
-          </h1>
-          <p className="mt-3 leading-8 text-gray-600">
-            أضف الأجهزة، حدّث الأسعار، وتحكم في ظهورها على الصفحة الرئيسية.
-          </p>
+        <header className="mb-6 rounded-2xl bg-white p-6 shadow-sm">
+          <Link href="/admin" className="text-sm font-bold text-blue-700 hover:underline">العودة لإدارة الحسابات</Link>
+          <h1 className="mt-3 text-3xl font-extrabold text-blue-950">إدارة الأجهزة والأسعار</h1>
+          <p className="mt-2 leading-8 text-gray-600">أضف جهازًا، عدّل بياناته وسعره، أو أزل علامة الظهور لإخفائه من صفحة الموقع.</p>
         </header>
 
-        {result && resultMessages[result] && (
-          <div
-            role="status"
-            className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900"
-          >
-            {resultMessages[result]}
+        {result && messages[result] && <p role="status" className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-blue-900">{messages[result]}</p>}
+
+        {error ? (
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
+            {shared
+              ? "تعذر تحميل المنتجات المشتركة. راجع إعدادات ربط Supabase."
+              : adminClient
+              ? "لم يتم العثور على جدول الأجهزة في Supabase بعد. شغّل ملف قاعدة البيانات المرفق أولًا، ثم أعد تحميل هذه الصفحة."
+              : "أضف عنوان ومفتاح Supabase للأجهزة في إعدادات الاستضافة. مفاتيح قاعدة تسجيل الدخول الحالية تظل كما هي."}
           </div>
-        )}
+        ) : null}
 
-        {error && (
-          <div
-            role="alert"
-            className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800"
-          >
-            تعذر تحميل الأجهزة. راجع إعدادات كتالوج Supabase وسجل الأخطاء
-            المحلي.
-          </div>
-        )}
+        <form action={saveDevice} className="mb-8 space-y-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+          <h2 className="text-xl font-extrabold text-blue-950">إضافة جهاز جديد</h2>
+          <DeviceFields shared={shared} />
+        </form>
 
-        <section className="mb-8 rounded-2xl bg-white p-6 shadow-sm">
-          <h2 className="text-2xl font-bold text-blue-950">إضافة جهاز</h2>
-          <form action={addDevice} className="mt-5 grid gap-4 sm:grid-cols-2">
-            <label className="font-bold">
-              اسم الجهاز
-              <input
-                className={inputClassName}
-                name="name"
-                required
-                maxLength={200}
-              />
-            </label>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h2 className="text-xl font-extrabold text-blue-950">الأجهزة الحالية</h2>
+          <span className="text-sm text-gray-600">{data?.length ?? 0} جهاز</span>
+        </div>
 
-            <label className="font-bold">
-              الرابط المختصر
-              <input
-                className={inputClassName}
-                name="slug"
-                required
-                pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
-                maxLength={120}
-                dir="ltr"
-                placeholder="device-model"
-              />
-            </label>
-
-            <label className="font-bold">
-              رابط الصورة
-              <input
-                className={inputClassName}
-                name="image_url"
-                type="text"
-                dir="ltr"
-                placeholder="/images/device.jpg or https://..."
-              />
-            </label>
-
-            <label className="font-bold">
-              الشارة
-              <input className={inputClassName} name="badge" />
-            </label>
-
-            <label className="font-bold">
-              السعر بالجنيه المصري
-              <input
-                className={inputClassName}
-                name="price"
-                type="number"
-                min="0"
-                max="9999999999.99"
-                step="0.01"
-              />
-            </label>
-
-            <label className="font-bold sm:col-span-2">
-              الوصف
-              <textarea
-                className={inputClassName}
-                name="description"
-                rows={3}
-              />
-            </label>
-
-            <label className="flex items-center gap-2 font-bold sm:col-span-2">
-              <input name="is_visible" type="checkbox" defaultChecked />
-              إظهار الجهاز على الصفحة الرئيسية
-            </label>
-
-            <button
-              type="submit"
-              className="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800 sm:col-span-2"
-            >
-              إضافة الجهاز
-            </button>
-          </form>
-        </section>
-
-        {error ? null : devices.length === 0 ? (
-          <section className="rounded-2xl bg-white p-8 text-center shadow-sm">
-            <p className="text-gray-600">لا توجد أجهزة في الكتالوج.</p>
-          </section>
-        ) : (
-          <section className="space-y-5">
-            {devices.map((device) => (
-              <article
-                key={device.id}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
-              >
-                <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-xl font-bold text-blue-950">
-                      {device.name}
-                    </h2>
-                    <p className="mt-1 text-sm text-gray-500" dir="ltr">
-                      {device.slug}
-                    </p>
-                  </div>
-                  <span
-                    className={`rounded-full px-3 py-1 text-sm font-bold ${
-                      device.is_visible
-                        ? "bg-green-100 text-green-800"
-                        : "bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    {device.is_visible ? "ظاهر" : "مخفي"}
-                  </span>
-                </div>
-
-                <p className="mb-4 text-gray-700">
-                  السعر الحالي: <strong>{formatPrice(device.price)}</strong>
-                </p>
-
-                <div className="flex flex-wrap gap-3">
-                  <form
-                    action={updateDevicePrice}
-                    className="flex flex-wrap items-end gap-3"
-                  >
-                    <input type="hidden" name="id" value={device.id} />
-                    <label className="font-bold">
-                      السعر الجديد بالجنيه المصري
-                      <input
-                        className={inputClassName}
-                        name="price"
-                        type="number"
-                        min="0"
-                        max="9999999999.99"
-                        step="0.01"
-                        defaultValue={device.price ?? ""}
-                      />
-                    </label>
-                    <button
-                      type="submit"
-                      className="rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800"
-                    >
-                      حفظ السعر
-                    </button>
-                  </form>
-
-                  <form action={updateDeviceVisibility}>
-                    <input type="hidden" name="id" value={device.id} />
-                    <input
-                      type="hidden"
-                      name="is_visible"
-                      value={device.is_visible ? "false" : "true"}
-                    />
-                    <button
-                      type="submit"
-                      className={`rounded-xl px-5 py-3 font-bold text-white ${
-                        device.is_visible
-                          ? "bg-gray-700 hover:bg-gray-800"
-                          : "bg-green-700 hover:bg-green-800"
-                      }`}
-                    >
-                      {device.is_visible ? "إخفاء الجهاز" : "إظهار الجهاز"}
-                    </button>
-                  </form>
-                </div>
-              </article>
-            ))}
-          </section>
-        )}
+        <div className="space-y-5">
+          {(data as Product[] | null)?.map((product) => (
+            <form key={product.id} action={saveDevice} className="space-y-5 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+              <h3 className="text-lg font-extrabold text-blue-950">{product.name}</h3>
+              <DeviceFields product={product} shared={shared} />
+            </form>
+          ))}
+        </div>
       </section>
     </main>
   );

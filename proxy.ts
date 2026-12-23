@@ -2,6 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  const devicePath = request.nextUrl.pathname.match(/^\/devices\/([^/]+)\/?$/);
+  if (devicePath && process.env.SUPABASE_PRODUCTS_URL && process.env.SUPABASE_PRODUCTS_PUBLISHABLE_KEY) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/catalog/" + devicePath[1];
+    return NextResponse.rewrite(url);
+  }
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -42,5 +48,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*"],
+  matcher: ["/account/:path*", "/devices/:slug"],
 };

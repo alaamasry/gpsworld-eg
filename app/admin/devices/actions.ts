@@ -1,16 +1,14 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { createCatalogAdminClient } from "@/lib/supabase/catalog";
+import { createCatalogAdminClient } from "@/lib/supabase/catalog-admin";
+import { createSharedProductsClient, sharedProductsConfigured } from "@/lib/supabase/shared-products";
 
 const ADMIN_EMAIL = "alaamasryali@gmail.com";
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const PRICE_PATTERN = /^\d{1,10}(?:\.\d{1,2})?$/;
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SLUG_PATTERN = /^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$/;
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -28,154 +26,125 @@ async function requireAdmin() {
   }
 }
 
-function getText(formData: FormData, name: string) {
-  const value = formData.get(name);
+function readText(formData: FormData, key: string) {
+  const value = formData.get(key);
   return typeof value === "string" ? value.trim() : "";
 }
 
-function parsePrice(value: string): number | null | undefined {
-  if (value === "") {
-    return null;
+async function saveSharedProduct(formData: FormData) {
+  const id = readText(formData, "id");
+  const slug = readText(formData, "slug");
+  const name = readText(formData, "name");
+  const imageUrl = readText(formData, "image_url");
+  const description = readText(formData, "description");
+  const category = readText(formData, "category");
+  const priceText = readText(formData, "annual_price");
+  const lifetimeText = readText(formData, "lifetime_price");
+  const price = priceText ? Number(priceText) : null;
+  const lifetime = lifetimeText ? Number(lifetimeText) : null;
+  const sortOrder = Number(readText(formData, "sort_order") || "0");
+  const validImage = !imageUrl || /^\/images\/(?!.*\.\.)/.test(imageUrl) ||
+    (() => {
+      try {
+        const url = new URL(imageUrl);
+        return url.protocol === "https:" && url.origin === new URL(process.env.SUPABASE_PRODUCTS_URL!).origin &&
+          url.pathname.startsWith("/storage/v1/object/public/product-images/");
+      } catch { return false; }
+    })();
+  if ((id && !UUID_PATTERN.test(id)) || !SLUG_PATTERN.test(slug) || !name || name.length > 120 ||
+      !validImage || description.length > 5000 || !["cars", "magnetic", "dashcam"].includes(category) ||
+      [price, lifetime].some((value) => value !== null && (!Number.isFinite(value) || value < 0)) ||
+      !Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 100000) {
+    redirect("/admin/devices?result=invalid");
   }
-
-  if (!PRICE_PATTERN.test(value)) {
-    return undefined;
-  }
-
-  const price = Number(value);
-  return Number.isFinite(price) ? price : undefined;
-}
-
-function getPrice(formData: FormData, name: string) {
-  const value = formData.get(name);
-
-  if (value === null) {
-    return null;
-  }
-
-  return typeof value === "string" ? parsePrice(value.trim()) : undefined;
-}
-
-function revalidateCatalog() {
+  const client = createSharedProductsClient(true);
+  if (!client) redirect("/admin/devices?result=setup");
+  const values = {
+    slug, name, image_url: imageUrl || null, description, category,
+    annual_price: price, lifetime_price: lifetime,
+    price_note: readText(formData, "price_note") || null,
+    is_active: formData.get("is_visible") === "on",
+    sort_order: sortOrder, updated_at: new Date().toISOString(),
+  };
+  const result = id
+    ? await client.from("products").update(values).eq("id", id).select("id").maybeSingle()
+    : await client.from("products").insert({ ...values, icon: "📍", short_description: "", features: [] });
+  if (result.error) redirect("/admin/devices?result=error");
+  if (id && !result.data) redirect("/admin/devices?result=missing");
   revalidatePath("/");
   revalidatePath("/admin/devices");
+  redirect("/admin/devices?result=success");
 }
 
-export async function addDevice(formData: FormData) {
+export async function saveDevice(formData: FormData) {
   await requireAdmin();
+  if (sharedProductsConfigured()) return saveSharedProduct(formData);
 
-  const slug = getText(formData, "slug").toLowerCase();
-  const name = getText(formData, "name");
-  const price = getPrice(formData, "price");
+  const id = readText(formData, "id");
+  const slug = readText(formData, "slug");
+  const name = readText(formData, "name");
+  const imageUrl = readText(formData, "image_url");
+  const description = readText(formData, "description");
+  const badge = readText(formData, "badge");
+  const priceInput = readText(formData, "price");
+  const sortOrderInput = readText(formData, "sort_order");
+  const visible = formData.get("is_visible") === "on";
+
+  const price = priceInput === "" ? null : Number(priceInput);
+  const sortOrder = sortOrderInput === "" ? 0 : Number(sortOrderInput);
 
   if (
+    (id && !UUID_PATTERN.test(id)) ||
     !SLUG_PATTERN.test(slug) ||
-    slug.length > 120 ||
     !name ||
-    price === undefined
+    name.length > 120 ||
+    !imageUrl.startsWith("/images/") ||
+    imageUrl.includes("..") ||
+    imageUrl.length > 512 ||
+    description.length > 5000 ||
+    !badge ||
+    badge.length > 40 ||
+    (price !== null && (!Number.isFinite(price) || price < 0 || price > 9999999999.99)) ||
+    !Number.isInteger(sortOrder) ||
+    sortOrder < 0 ||
+    sortOrder > 100000
   ) {
     redirect("/admin/devices?result=invalid");
   }
 
   const adminClient = createCatalogAdminClient();
-  const { data: lastDevice, error: sortError } = await adminClient
-    .from("devices")
-    .select("sort_order")
-    .order("sort_order", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (sortError) {
-    console.error("Could not determine catalog sort order:", sortError.message);
-    redirect("/admin/devices?result=error");
-  }
-
-  const now = new Date().toISOString();
-  const { error } = await adminClient.from("devices").insert({
-    id: randomUUID(),
+  if (!adminClient) redirect("/admin/devices?result=setup");
+  const values = {
     slug,
     name,
-    image_url: getText(formData, "image_url"),
-    description: getText(formData, "description"),
-    badge: getText(formData, "badge"),
+    image_url: imageUrl,
+    description,
+    badge,
     price,
-    is_visible: getText(formData, "is_visible") === "on",
-    sort_order: (lastDevice?.sort_order ?? -1) + 1,
-    created_at: now,
-    updated_at: now,
-  });
+    is_visible: visible,
+    sort_order: sortOrder,
+    updated_at: new Date().toISOString(),
+  };
 
-  if (error) {
-    console.error("Catalog device creation failed:", error.message);
+  const result = id
+    ? await adminClient
+        .from("devices")
+        .update(values)
+        .eq("id", id)
+        .select("id")
+        .maybeSingle()
+    : await adminClient.from("devices").insert(values).select("id").maybeSingle();
+
+  if (result.error) {
     redirect("/admin/devices?result=error");
   }
 
-  revalidateCatalog();
-  redirect("/admin/devices?result=added");
-}
-
-export async function updateDevicePrice(formData: FormData) {
-  await requireAdmin();
-
-  const id = getText(formData, "id");
-  const price = getPrice(formData, "price");
-
-  if (!UUID_PATTERN.test(id) || price === undefined) {
-    redirect("/admin/devices?result=invalid");
+  if (id && !result.data) {
+    redirect("/admin/devices?result=missing");
   }
 
-  const { data, error } = await createCatalogAdminClient()
-    .from("devices")
-    .update({ price, updated_at: new Date().toISOString() })
-    .eq("id", id)
-    .select("id")
-    .maybeSingle();
-
-  if (error) {
-    console.error("Catalog price update failed:", error.message);
-    redirect("/admin/devices?result=error");
-  }
-
-  if (!data) {
-    redirect("/admin/devices?result=changed");
-  }
-
-  revalidateCatalog();
-  redirect("/admin/devices?result=price-updated");
-}
-
-export async function updateDeviceVisibility(formData: FormData) {
-  await requireAdmin();
-
-  const id = getText(formData, "id");
-  const visibility = getText(formData, "is_visible");
-
-  if (
-    !UUID_PATTERN.test(id) ||
-    (visibility !== "true" && visibility !== "false")
-  ) {
-    redirect("/admin/devices?result=invalid");
-  }
-
-  const { data, error } = await createCatalogAdminClient()
-    .from("devices")
-    .update({
-      is_visible: visibility === "true",
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", id)
-    .select("id")
-    .maybeSingle();
-
-  if (error) {
-    console.error("Catalog visibility update failed:", error.message);
-    redirect("/admin/devices?result=error");
-  }
-
-  if (!data) {
-    redirect("/admin/devices?result=changed");
-  }
-
-  revalidateCatalog();
-  redirect("/admin/devices?result=visibility-updated");
+  revalidatePath("/");
+  revalidatePath("/devices");
+  revalidatePath("/admin/devices");
+  redirect("/admin/devices?result=success");
 }
