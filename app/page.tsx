@@ -1,6 +1,6 @@
 import HomeClient from "./HomeClient";
 import { fallbackDevices, type Device } from "./devices/catalog";
-import { createCatalogClient } from "@/lib/supabase/catalog";
+import { createCatalogClient } from "@/lib/supabase/catalog-client";
 import { createSharedProductsClient, productColumns, productDevice, sharedProductsConnection, type SharedProduct } from "@/lib/supabase/shared-products";
 
 export const dynamic = "force-dynamic";
