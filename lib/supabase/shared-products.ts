@@ -32,11 +32,10 @@ export function sharedProductsConnection() {
   };
 }
 
-export function createSharedProductsClient(admin = false) {
+export function createSharedProductsClient() {
   const connection = sharedProductsConnection();
-  const key = admin ? process.env.SUPABASE_PRODUCTS_SERVICE_ROLE_KEY : connection?.key;
-  if (!connection || !key) return null;
-  return createClient(connection.url, key, {
+  if (!connection) return null;
+  return createClient(connection.url, connection.key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }

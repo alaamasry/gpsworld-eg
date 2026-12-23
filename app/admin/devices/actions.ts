@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createCatalogAdminClient } from "@/lib/supabase/catalog-admin";
-import { createSharedProductsClient, sharedProductsConfigured } from "@/lib/supabase/shared-products";
+import { sharedProductsConfigured } from "@/lib/supabase/shared-products";
+import { authorizedProductsClient } from "@/lib/supabase/products-auth";
 
 const ADMIN_EMAIL = "alaamasryali@gmail.com";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -57,8 +58,8 @@ async function saveSharedProduct(formData: FormData) {
       !Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 100000) {
     redirect("/admin/devices?result=invalid");
   }
-  const client = createSharedProductsClient(true);
-  if (!client) redirect("/admin/devices?result=setup");
+  const client = await authorizedProductsClient();
+  if (!client) redirect("/admin/devices/login");
   const values = {
     slug, name, image_url: imageUrl || null, description, category,
     annual_price: price, lifetime_price: lifetime,

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createCatalogAdminClient } from "@/lib/supabase/catalog-admin";
-import { createSharedProductsClient, productColumns, sharedProductsConfigured, type SharedProduct } from "@/lib/supabase/shared-products";
+import { productColumns, sharedProductsConfigured, type SharedProduct } from "@/lib/supabase/shared-products";
+import { authorizedProductsClient } from "@/lib/supabase/products-auth";
 import { saveDevice } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -115,7 +116,8 @@ export default async function AdminDevicesPage({ searchParams }: PageProps) {
 
   const { result } = await searchParams;
   const shared = sharedProductsConfigured();
-  const sharedClient = shared ? createSharedProductsClient(true) : null;
+  const sharedClient = shared ? await authorizedProductsClient() : null;
+  if (shared && !sharedClient) redirect("/admin/devices/login");
   const adminClient = createCatalogAdminClient();
   const sharedResult = sharedClient
     ? await sharedClient.from("products").select(productColumns).order("sort_order")
