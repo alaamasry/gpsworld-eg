@@ -2,6 +2,33 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith("/admin/devices") &&
+      process.env.SUPABASE_PRODUCTS_URL && process.env.SUPABASE_PRODUCTS_PUBLISHABLE_KEY) {
+    let response = NextResponse.next({ request });
+    const products = createServerClient(
+      process.env.SUPABASE_PRODUCTS_URL,
+      process.env.SUPABASE_PRODUCTS_PUBLISHABLE_KEY,
+      {
+        cookieOptions: { name: "gps-products-auth" },
+        cookies: {
+          getAll: () => request.cookies.getAll(),
+          setAll(values) {
+            values.forEach(({ name, value }) => request.cookies.set(name, value));
+            response = NextResponse.next({ request });
+            values.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+          },
+        },
+      }
+    );
+    await products.auth.getUser();
+    return response;
+  }
+  const devicePath = request.nextUrl.pathname.match(/^\/devices\/([^/]+)\/?$/);
+  if (devicePath && process.env.SUPABASE_PRODUCTS_URL && process.env.SUPABASE_PRODUCTS_PUBLISHABLE_KEY) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/catalog/" + devicePath[1];
+    return NextResponse.rewrite(url);
+  }
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -42,5 +69,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*"],
+  matcher: ["/account/:path*", "/devices/:slug", "/admin/devices/:path*"],
 };
