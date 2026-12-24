@@ -78,8 +78,8 @@ async function saveSharedProduct(formData: FormData) {
 }
 
 export async function saveDevice(formData: FormData) {
-  await requireAdmin();
   if (sharedProductsConfigured()) return saveSharedProduct(formData);
+  await requireAdmin();
 
   const id = readText(formData, "id");
   const slug = readText(formData, "slug");

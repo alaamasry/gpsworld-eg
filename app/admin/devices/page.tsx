@@ -105,19 +105,16 @@ function DeviceFields({ product, shared }: { product?: Product; shared: boolean 
 }
 
 export default async function AdminDevicesPage({ searchParams }: PageProps) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) redirect("/login");
-  if (user.email?.toLowerCase() !== ADMIN_EMAIL) redirect("/");
-
-  const { result } = await searchParams;
   const shared = sharedProductsConfigured();
+  if (!shared) {
+    const supabase = await createClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) redirect("/login");
+    if (user.email?.toLowerCase() !== ADMIN_EMAIL) redirect("/");
+  }
   const sharedClient = shared ? await authorizedProductsClient() : null;
   if (shared && !sharedClient) redirect("/admin/devices/login");
+  const { result } = await searchParams;
   const adminClient = createCatalogAdminClient();
   const sharedResult = sharedClient
     ? await sharedClient.from("products").select(productColumns).order("sort_order")
