@@ -1,13 +1,11 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { sharedProductsConfigured } from "@/lib/supabase/shared-products";
 import { signInProducts } from "./actions";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProductsLogin({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const site = await createClient();
-  const { data: { user } } = await site.auth.getUser();
-  if (user?.email?.toLowerCase() !== "alaamasryali@gmail.com") redirect("/login");
+  if (!sharedProductsConfigured()) redirect("/admin/devices");
   const { error } = await searchParams;
   return (
     <main dir="rtl" className="min-h-screen bg-gray-50 p-6">

@@ -1,13 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { createProductsAuthClient } from "@/lib/supabase/products-auth";
 
 export async function signInProducts(formData: FormData) {
-  const site = await createClient();
-  const { data: { user: siteUser } } = await site.auth.getUser();
-  if (siteUser?.email?.toLowerCase() !== "alaamasryali@gmail.com") redirect("/login");
   const client = await createProductsAuthClient();
   if (!client) redirect("/admin/devices?result=setup");
   const email = formData.get("email");
