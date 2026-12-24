@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
 
 const ADMIN_EMAIL = "alaamasryali@gmail.com";
 
@@ -30,7 +29,7 @@ export async function updateCustomerStatus(formData: FormData) {
     redirect("/admin?result=invalid");
   }
 
-  const adminClient = createAdminClient();
+  const adminClient = await createClient();
 
   const { data, error } = await adminClient
     .from("customer_accounts")

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
 import { updateCustomerStatus } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
   }
 
   const { result } = await searchParams;
-  const adminClient = createAdminClient();
+  const adminClient = supabase;
 
   const { data: accounts, error: listError } = await adminClient
     .from("customer_accounts")
@@ -59,6 +59,12 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
           <p className="mt-2 text-sm text-gray-500">
             صفحة خاصة بحساب الإدارة.
           </p>
+          <Link
+            href="/admin/devices"
+            className="mt-5 inline-flex rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800"
+          >
+            إدارة الأجهزة والأسعار
+          </Link>
         </header>
 
         {result && messages[result] && (
