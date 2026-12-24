@@ -33,6 +33,9 @@ function readText(formData: FormData, key: string) {
 }
 
 async function saveSharedProduct(formData: FormData) {
+  const client = await authorizedProductsClient();
+  if (!client) redirect("/admin/devices/login");
+
   const id = readText(formData, "id");
   const slug = readText(formData, "slug");
   const name = readText(formData, "name");
@@ -58,8 +61,6 @@ async function saveSharedProduct(formData: FormData) {
       !Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 100000) {
     redirect("/admin/devices?result=invalid");
   }
-  const client = await authorizedProductsClient();
-  if (!client) redirect("/admin/devices/login");
   const values = {
     slug, name, image_url: imageUrl || null, description, category,
     annual_price: price, lifetime_price: lifetime,
